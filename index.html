@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Story — Forever &amp; Always</title>
+<meta name="description" content="A love letter, told in photographs." />
+
+<!-- Fonts: Cormorant Garamond (display serif, italic for warmth) + Jost (clean geometric body) + Alex Brush (single restrained script accent for the signature) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Alex+Brush&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ AMBIENT LAYERS (rendered by JS, absolutely positioned, non-blocking) ============ -->
+<div class="ambient-layer" id="ambientHearts" aria-hidden="true"></div>
+<div class="ambient-layer" id="ambientPetals" aria-hidden="true"></div>
+<div class="ambient-layer" id="ambientSparkles" aria-hidden="true"></div>
+<div class="ambient-layer" id="ambientBokeh" aria-hidden="true"></div>
+
+<!-- ============ PAGE ENTRANCE CLICK-CATCHER (unlocks audio) ============ -->
+<div id="entranceOverlay" class="entrance-overlay">
+  <div class="entrance-inner">
+    <span class="entrance-heart">❤</span>
+    <p class="entrance-text">Tap anywhere to begin</p>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-floating-hearts" id="heroHearts" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="eyebrow reveal" data-reveal="fade-up">A love story, still being written</p>
+    <h1 class="hero-title" aria-label="Us">
+      <span class="reveal" data-reveal="blur-reveal" data-delay="1">U</span><span class="reveal" data-reveal="blur-reveal" data-delay="2">s</span><span class="hero-title-heart reveal" data-reveal="scale" data-delay="3">❤</span>
+    </h1>
+    <p class="hero-subtitle reveal" data-reveal="fade-up" data-delay="4">
+      Every road, every quiet Tuesday, every train ride home — somehow it always leads back to you.
+    </p>
+    <a href="#timeline" class="btn btn-primary reveal" data-reveal="fade-up" data-delay="5">
+      <span>Start Our Story</span> <span class="btn-heart">❤</span>
+    </a>
+  </div>
+
+  <div class="hero-scroll-cue reveal" data-reveal="fade-up" data-delay="6">
+    <span class="scroll-line"></span>
+    <span>scroll</span>
+  </div>
+</header>
+
+<!-- ============ FLOATING MUSIC PLAYER ============ -->
+<div class="music-player" id="musicPlayer">
+  <button class="music-toggle" id="musicToggle" aria-label="Play or pause music">
+    <span class="music-disc">
+      <span class="music-note">♪</span>
+    </span>
+  </button>
+  <div class="music-panel" id="musicPanel">
+    <p class="music-title">Khalik Ma&#x2019;aya</p>
+    <p class="music-artist">Amr Diab</p>
+    <div class="music-controls">
+      <button id="musicPlayPause" class="music-btn" aria-label="Play/Pause">▶</button>
+      <input type="range" id="musicVolume" class="music-volume" min="0" max="100" value="50" aria-label="Volume">
+      <button id="musicMute" class="music-btn" aria-label="Mute">🔊</button>
+    </div>
+  </div>
+  <!-- Replace this src with your own local file at audio/khalik-maaya.mp3 -->
+  <audio id="bgAudio" loop preload="none">
+    <source src="audio\khalik maeia.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<main>
+
+<!-- ============ MEMORIES GALLERY ============ -->
+<section class="section memories" id="memories">
+  <div class="section-inner">
+    <p class="eyebrow reveal" data-reveal="fade-up">The little archive</p>
+    <h2 class="section-title reveal" data-reveal="fade-up">Memories Gallery</h2>
+    <p class="section-lede reveal" data-reveal="fade-up">A handful of the moments we kept.</p>
+
+    <div class="memories-grid" id="memoriesGrid">
+      <!-- Cards injected by script.js from PHOTOS array, or edit directly below -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ MASONRY GALLERY ============ -->
+<section class="section masonry-section" id="masonry">
+  <div class="section-inner">
+    <p class="eyebrow reveal" data-reveal="fade-up">In no particular order</p>
+    <h2 class="section-title reveal" data-reveal="fade-up">All of Us</h2>
+    <div class="masonry-grid" id="masonryGrid">
+      <!-- Injected by script.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDESHOW ============ -->
+<section class="section slideshow-section" id="slideshow">
+  <div class="section-inner section-inner--narrow">
+    <p class="eyebrow reveal" data-reveal="fade-up">On repeat</p>
+    <h2 class="section-title reveal" data-reveal="fade-up">Frame by Frame</h2>
+
+    <div class="slideshow" id="slideshow-el">
+      <div class="slideshow-track" id="slideTrack">
+        <!-- Injected by script.js -->
+      </div>
+      <button class="slide-arrow slide-arrow--prev" id="slidePrev" aria-label="Previous photo">&#10094;</button>
+      <button class="slide-arrow slide-arrow--next" id="slideNext" aria-label="Next photo">&#10095;</button>
+      <div class="slide-dots" id="slideDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOVE TIMELINE ============ -->
+<section class="section timeline-section" id="timeline">
+  <div class="timeline-floaters" id="timelineFloaters" aria-hidden="true"></div>
+  <div class="section-inner section-inner--narrow">
+    <p class="eyebrow reveal" data-reveal="fade-up">How we got here</p>
+    <h2 class="section-title reveal" data-reveal="fade-up">Our Timeline</h2>
+    <p class="section-lede reveal" data-reveal="fade-up">Edit these moments to tell your own story.</p>
+
+    <div class="timeline" id="timelineList">
+      <div class="timeline-item reveal" data-reveal="fade-right">
+        <div class="timeline-dot">❤</div>
+        <div class="timeline-card">
+          <span class="timeline-date">The Beginning</span>
+          <h3>Where It Started</h3>
+          <p>One ordinary day turned into the first page of something neither of us expected.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item timeline-item--right reveal" data-reveal="fade-left">
+        <div class="timeline-dot">❤</div>
+        <div class="timeline-card">
+          <span class="timeline-date">The First Trip</span>
+          <h3>Somewhere New, Together</h3>
+          <p>New streets, the same easy laughter — proof that anywhere feels like home with you.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" data-reveal="fade-right">
+        <div class="timeline-dot">❤</div>
+        <div class="timeline-card">
+          <span class="timeline-date">The Small Things</span>
+          <h3>Every Ordinary Day</h3>
+          <p>Metro rides, tired smiles, tiny handmade gifts — the quiet days became the favorite ones.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item timeline-item--right reveal" data-reveal="fade-left">
+        <div class="timeline-dot">❤</div>
+        <div class="timeline-card">
+          <span class="timeline-date">Today</span>
+          <h3>Still Choosing You</h3>
+          <p>Every single day, again and again — it is still, and always, you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOVE QUOTES ============ -->
+<section class="section quotes-section" id="quotes">
+  <div class="section-inner">
+    <p class="eyebrow reveal" data-reveal="fade-up">In words</p>
+    <h2 class="section-title reveal" data-reveal="fade-up">What I Never Say Often Enough</h2>
+
+    <div class="quotes-grid">
+      <blockquote class="quote-card reveal" data-reveal="fade-up" data-delay="1">
+        <span class="quote-mark">&#8220;</span>
+        <p>Every moment with you becomes my favorite memory.</p>
+      </blockquote>
+      <blockquote class="quote-card reveal" data-reveal="fade-up" data-delay="2">
+        <span class="quote-mark">&#8220;</span>
+        <p>You are my safest place.</p>
+      </blockquote>
+      <blockquote class="quote-card reveal" data-reveal="fade-up" data-delay="3">
+        <span class="quote-mark">&#8220;</span>
+        <p>I never believed in soulmates until I met you.</p>
+      </blockquote>
+      <blockquote class="quote-card reveal" data-reveal="fade-up" data-delay="4">
+        <span class="quote-mark">&#8220;</span>
+        <p>My happiest chapter begins with you.</p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE HEARTS ============ -->
+<section class="section hearts-section" id="hearts-interactive">
+  <div class="section-inner section-inner--narrow" style="text-align:center;">
+    <p class="eyebrow reveal" data-reveal="fade-up">A little interaction</p>
+    <h2 class="section-title reveal" data-reveal="fade-up">Tap the Canvas</h2>
+    <p class="section-lede reveal" data-reveal="fade-up">Click or tap anywhere below and watch what happens.</p>
+    <div class="heart-canvas" id="heartCanvas">
+      <span class="heart-canvas-hint">click me ❤</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOVE COUNTER ============ -->
+<section class="section counter-section" id="counter">
+  <div class="section-inner section-inner--narrow" style="text-align:center;">
+    <p class="eyebrow reveal" data-reveal="fade-up">Still counting</p>
+    <h2 class="section-title reveal" data-reveal="fade-up">Our Beautiful Journey</h2>
+    <p class="section-lede reveal" data-reveal="fade-up">
+      Since <span id="anniversaryLabel">January 1, 2024</span> — and counting.
+    </p>
+
+    <div class="counter-grid reveal" data-reveal="scale">
+      <div class="counter-tile">
+        <span class="counter-value" id="countDays">000</span>
+        <span class="counter-label">Days</span>
+      </div>
+      <div class="counter-tile">
+        <span class="counter-value" id="countHours">00</span>
+        <span class="counter-label">Hours</span>
+      </div>
+      <div class="counter-tile">
+        <span class="counter-value" id="countMinutes">00</span>
+        <span class="counter-label">Minutes</span>
+      </div>
+      <div class="counter-tile">
+        <span class="counter-value" id="countSeconds">00</span>
+        <span class="counter-label">Seconds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIDDEN LOVE MESSAGE ============ -->
+<section class="section surprise-section" id="surprise">
+  <div class="section-inner section-inner--narrow" style="text-align:center;">
+    <p class="eyebrow reveal" data-reveal="fade-up">One more thing</p>
+    <h2 class="section-title reveal" data-reveal="fade-up">Before You Go</h2>
+    <button class="btn btn-primary btn-surprise reveal" data-reveal="scale" id="surpriseBtn">
+      <span>Click for a Surprise</span> <span class="btn-heart">❤</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ STARRY SKY ============ -->
+<section class="section sky-section" id="sky">
+  <div class="stars" id="starsLayer" aria-hidden="true"></div>
+  <div class="moon"></div>
+  <div class="shooting-stars" id="shootingStars" aria-hidden="true"></div>
+  <div class="section-inner section-inner--narrow sky-content">
+    <p class="eyebrow reveal" data-reveal="fade-up">Under the same sky</p>
+    <h2 class="section-title sky-title reveal" data-reveal="fade-up">Wherever You Are, I&#8217;m Looking at the Same Moon</h2>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ENDING SECTION ============ -->
+<section class="ending" id="ending">
+  <div class="ending-petals" id="endingPetals" aria-hidden="true"></div>
+  <div class="ending-content">
+    <p class="ending-eyebrow reveal" data-reveal="fade-up">Forever &amp; Always</p>
+    <h2 class="ending-title" id="endingTitle">I Love You Rana <span class="ending-heart">❤</span></h2>
+    <p class="ending-sub reveal" data-reveal="fade-up">You are the most beautiful thing that ever happened to me.</p>
+    <p class="ending-forever reveal" data-reveal="fade-up">Forever &amp; Always ❤</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <p>Made with <span class="footer-heart">❤</span> for Rana</p>
+</footer>
+
+<!-- ============ SURPRISE MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <span class="modal-heart">❤</span>
+    <h3 class="modal-title">To You</h3>
+    <p class="modal-message" id="modalMessage">
+      If you're reading this, I just want you to know — you turned every ordinary day into something worth remembering. Thank you for choosing me, again and again. I love you more than these words know how to say.
+    </p>
+    <p class="modal-signature">— Yours, always</p>
+  </div>
+</div>
+<canvas id="confettiCanvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
